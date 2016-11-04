@@ -19,4 +19,9 @@ Once the player starts hacking (i.e. enters a command on the terminal), they hav
 TBD
 
 # Design
-- GameStates: A gamestate manager manages what state the game is in (e.g. in the main menu, selecting a level, playing a level etc). Each state has its own gamestate class, implementing the behaviour for that gamestate and responsible for rendering it. Gamestates are maintained in a stack, and can be pushed and popped to switch between them.
+* GameStates: A gamestate manager manages what state the game is in (e.g. in the main menu, selecting a level, playing a level etc). Each state has its own gamestate class, implementing the behaviour for that gamestate and responsible for rendering it. Gamestates are maintained in a stack, and can be pushed and popped to switch between them.
+* Terminal: The main gameplay class - the Terminal class is responsible for:
+ * Displaying a terminal-style interface and handling text input etc. The text buffer is held in a fixed-size queue, which is added to every time a command is entered. Programs can also add to the buffer in order to display text on screen.
+ * Tracking success/failure conditions - running the timer, counting mistakes etc.
+ * Launching the tasks (programs) and managing their lifecycle. Each Terminal instance (i.e. level) has a different set of programs available: these are passed in on initialization as a dictionary mapping the command used to launch a program. Programs can be text (text entered is passed to the program) or graphical (text entry is suspended until the program exits).
+* Programs: Each task is implemented as a 'Program'. The terminal passes input to the program, and the program is responsible for displaying text output via the terminal, or displaying its graphical output itself (the terminal will call the program's draw function as part of its own draw function). Each program also has a list of programs that it is dependent on - these have to be completed before the program can be launched
