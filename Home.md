@@ -13,6 +13,7 @@ Once the player starts hacking (i.e. enters a command on the terminal), they hav
 # Miscellaneous ideas
 * Interruptions - eg the screen goes off/flickers. 
 * Timer tasks - eg the player has to enter a particular command, click on a button etc every 30s to avoid being locked out.
+* Tasks vary based on terminal identity - eg. a label on the bezel, a welcome message etc.
 * Lives: the player can make a number of mistakes before
 
 # Task ideas
@@ -24,4 +25,4 @@ TBD
  * Displaying a terminal-style interface and handling text input etc. The text buffer is held in a fixed-size queue, which is added to every time a command is entered. Programs can also add to the buffer in order to display text on screen.
  * Tracking success/failure conditions - running the timer, counting mistakes etc.
  * Launching the tasks (programs) and managing their lifecycle. Each Terminal instance (i.e. level) has a different set of programs available: these are passed in on initialization as a dictionary mapping the command used to launch a program. Programs can be text (text entered is passed to the program) or graphical (text entry is suspended until the program exits).
-* Programs: Each task is implemented as a 'Program'. The terminal passes input to the program, and the program is responsible for displaying text output via the terminal, or displaying its graphical output itself (the terminal will call the program's draw function as part of its own draw function). Each program also has a list of programs that it is dependent on - these have to be completed before the program can be launched
+* Programs: Each task is implemented as a 'Program'. The terminal passes input to the program, and the program is responsible for displaying text output via the terminal, or displaying its graphical output itself (the terminal will call the program's draw function as part of its own draw function). Each program also has a list of programs that it is dependent on - these have to be completed before the program can be launched.
