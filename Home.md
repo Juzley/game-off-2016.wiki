@@ -13,7 +13,7 @@ Once the player starts hacking (i.e. enters a command on the terminal), they hav
 # Miscellaneous ideas
 * Interruptions - eg the screen goes off/flickers. 
 * Timer tasks - eg the player has to enter a particular command, click on a button etc every 30s to avoid being locked out.
-* Tasks vary based on terminal identity - eg. a label on the bezel, a welcome message etc, checking the kernel version using a command etc.
+* Tasks vary based on terminal identity - eg. a label on the bezel, a welcome message etc, checking the kernel version using a command, the prompt etc.
 * Lives: making a mistake removes some time from the clock - need to decide exactly what a 'mistake' entails. 
 
 # Task ideas
