@@ -13,11 +13,12 @@ Once the player starts hacking (i.e. enters a command on the terminal), they hav
 # Miscellaneous ideas
 * Interruptions - eg the screen goes off/flickers. 
 * Timer tasks - eg the player has to enter a particular command, click on a button etc every 30s to avoid being locked out.
-* Tasks vary based on terminal identity - eg. a label on the bezel, a welcome message etc.
+* Tasks vary based on terminal identity - eg. a label on the bezel, a welcome message etc, checking the kernel version using a command etc.
 * Lives: making a mistake removes some time from the clock - need to decide exactly what a 'mistake' entails. 
 
 # Task ideas
-TBD
+* Password guessing - similar to mastermind/fallout password guessing, where you have a list of possible passwords with overlapping letters, and you get told how many characters were correct with each guess.
+* Remove a security chip from a board - the manual tells you which is the correct chip based on various identifiers.
 
 # Design
 * GameStates: A gamestate manager manages what state the game is in (e.g. in the main menu, selecting a level, playing a level etc). Each state has its own gamestate class, implementing the behaviour for that gamestate and responsible for rendering it. Gamestates are maintained in a stack, and can be pushed and popped to switch between them.
